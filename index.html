@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aging Reports & A/R Follow-Up Interactive Mastery Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+:root{
+--bg:#F2EFEA;--bg2:#FFFCF7;--card:#FFF;--tx:#1B1815;--tx2:#5A5550;--tx3:#9A9590;
+--pri:#17568E;--pri2:#0E3D66;--priL:#DFF0FC;
+--grn:#1A6E3E;--grnL:#E0F4E8;--grn2:#0D5029;
+--org:#C25500;--orgL:#FFF1E4;
+--red:#AE1E1E;--redL:#FDECEC;
+--pur:#562D8E;--purL:#EDE5F8;
+--teal:#006860;--tealL:#DDF1EF;
+--gold:#B88B00;--goldL:#FFF8E0;
+--rose:#9E1050;--roseL:#FCE4ED;
+--bdr:#DBD5CD;--shd:0 2px 10px rgba(27,24,21,.05);--shd2:0 8px 28px rgba(27,24,21,.09);
+--r:10px;--r2:14px;--r3:22px;
+--hd:'Crimson Pro',Georgia,serif;--bd:'Outfit','Segoe UI',sans-serif;--mn:'Fira Code',monospace;
+--ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:var(--bd);background:var(--bg);color:var(--tx);line-height:1.7;font-size:15px;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 40%,rgba(23,86,142,.03),transparent 55%),radial-gradient(ellipse at 80% 60%,rgba(0,104,96,.025),transparent 50%);z-index:-1;pointer-events:none}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#FFF,var(--bg2));border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.03)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;max-width:1300px;margin:0 auto}
+.hdr-logo h1{font-family:var(--hd);font-size:15px;font-weight:700;color:var(--pri2);line-height:1.2}
+.hdr-logo span{font-size:10px;color:var(--tx3);letter-spacing:.4px}
+.hdr-st{display:flex;gap:10px;align-items:center}
+.pl{display:flex;align-items:center;gap:3px;padding:3px 10px;border-radius:12px;font-size:10px;font-weight:700}
+.pl-s{background:var(--grnL);color:var(--grn2)}.pl-k{background:var(--goldL);color:#7A5C00}.pl-b{background:var(--purL);color:var(--pur)}
+.snd{padding:2px 8px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);font-size:9px;font-weight:600;color:var(--tx2);cursor:pointer}
+.gp{height:3px;background:var(--bdr)}.gp-f{height:100%;background:linear-gradient(90deg,var(--teal),var(--pri),var(--pur));width:0%;transition:width .7s var(--ease);border-radius:0 2px 2px 0}
+
+/* NAV */
+.nav-w{background:var(--card);border-bottom:1px solid var(--bdr);overflow-x:auto;scrollbar-width:none}.nav-w::-webkit-scrollbar{display:none}
+.nav{display:flex;max-width:1300px;margin:0 auto;padding:0 8px;gap:1px}
+.nb{flex-shrink:0;padding:8px 12px;border:none;background:0;font-family:var(--bd);font-size:11px;font-weight:500;color:var(--tx3);cursor:pointer;border-bottom:3px solid transparent;transition:.2s var(--ease);white-space:nowrap}
+.nb:hover{color:var(--pri);background:var(--priL)}.nb.a{color:var(--pri2);font-weight:700;border-bottom-color:var(--pri)}
+.nb .tn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--bdr);font-size:8px;font-weight:800;margin-right:3px}
+.nb.a .tn{background:var(--pri);color:#fff}.nb.d .tn{background:var(--grn);color:#fff}
+
+/* MAIN */
+.mn{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+.pn{display:none;animation:fu .4s var(--ease)}.pn.a{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* SECTION HDR */
+.sh{text-align:center;padding:28px 14px;margin-bottom:24px;border-radius:var(--r3);border:1px solid var(--bdr)}
+.sh h2{font-family:var(--hd);font-size:22px;color:var(--pri2);margin-bottom:4px}
+.sh p{font-size:13px;color:var(--tx2);max-width:540px;margin:0 auto}
+
+/* CARD */
+.cd{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r2);padding:22px;margin-bottom:16px;box-shadow:var(--shd);transition:.25s var(--ease)}
+.cd:hover{box-shadow:var(--shd2);transform:translateY(-1px)}
+.cd h3{font-family:var(--hd);font-size:17px;margin-bottom:8px}.cd h4{font-size:14px;font-weight:700;margin-bottom:5px}
+
+/* BADGE */
+.bg{display:inline-flex;padding:2px 7px;border-radius:8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.bg-b{background:var(--priL);color:var(--pri)}.bg-g{background:var(--grnL);color:var(--grn)}.bg-o{background:var(--orgL);color:var(--org)}.bg-r{background:var(--redL);color:var(--red)}.bg-p{background:var(--purL);color:var(--pur)}.bg-t{background:var(--tealL);color:var(--teal)}
+
+/* QUIZ */
+.qz{background:var(--card);border:2px solid var(--bdr);border-radius:var(--r2);padding:20px;margin:14px 0}
+.qz h4{font-family:var(--hd);color:var(--pri2);margin-bottom:8px;font-size:14px}
+.os{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.op{padding:7px 14px;border-radius:var(--r);border:2px solid var(--bdr);background:var(--card);font-family:var(--bd);font-size:12px;cursor:pointer;transition:.2s;text-align:left}
+.op:hover{border-color:var(--pri);background:var(--priL)}
+.op.c{border-color:var(--grn);background:var(--grnL);color:var(--grn2)}.op.w{border-color:var(--red);background:var(--redL);color:var(--red)}.op.x{pointer-events:none;opacity:.85}
+.fb{margin-top:8px;padding:9px 12px;border-radius:var(--r);font-size:12px;display:none;line-height:1.5}
+.fb.c{display:block;background:var(--grnL);border:1px solid #A5D6A7;color:var(--grn2)}.fb.w{display:block;background:var(--redL);border:1px solid #EF9A9A;color:var(--red)}
+
+/* CALLOUT */
+.cl{border-radius:var(--r);padding:12px 14px;margin:10px 0;font-size:12px}
+.cl.tip{background:var(--grnL);border:1px solid #A5D6A7;border-left:4px solid var(--grn)}
+.cl.warn{background:var(--orgL);border:1px solid #FFCC80;border-left:4px solid var(--org)}
+.cl.info{background:var(--priL);border:1px solid #90CAF9;border-left:4px solid var(--pri)}
+.cl.think{background:var(--purL);border:1px solid #CE93D8;border-left:4px solid var(--pur)}
+.cl.danger{background:var(--redL);border:1px solid #EF9A9A;border-left:4px solid var(--red)}
+.cl-l{font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.cl.tip .cl-l{color:var(--grn)}.cl.warn .cl-l{color:var(--org)}.cl.info .cl-l{color:var(--pri)}.cl.think .cl-l{color:var(--pur)}.cl.danger .cl-l{color:var(--red)}
+
+/* AGING TABLE */
+.ag-tbl{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0;border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden}
+.ag-tbl th{background:var(--pri2);color:#fff;padding:7px 8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;text-align:left}
+.ag-tbl td{padding:6px 8px;border-bottom:1px solid var(--bdr);font-family:var(--mn);font-size:11px}
+.ag-tbl tr:hover{background:var(--priL)}
+.ag-tbl .money{text-align:right}
+.ag-tbl .bucket-current{background:#E8F5E9}.ag-tbl .bucket-31{background:#FFF9C4}.ag-tbl .bucket-61{background:#FFE0B2}.ag-tbl .bucket-91{background:#FFCCBC}.ag-tbl .bucket-120{background:#FFCDD2}
+
+/* BUCKET VISUAL */
+.buckets{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}
+.bucket{flex:1;min-width:100px;padding:12px 8px;border-radius:var(--r);text-align:center;font-size:11px;font-weight:600;transition:.2s;cursor:default}
+.bucket.b0{background:#C8E6C9;color:#1B5E20;border:2px solid #81C784}
+.bucket.b31{background:#FFF9C4;color:#F57F17;border:2px solid #FFF176}
+.bucket.b61{background:#FFE0B2;color:#E65100;border:2px solid #FFB74D}
+.bucket.b91{background:#FFCCBC;color:#BF360C;border:2px solid #FF8A65}
+.bucket.b120{background:#FFCDD2;color:#B71C1C;border:2px solid #EF9A9A}
+.bucket .b-days{font-family:var(--mn);font-size:16px;font-weight:700;display:block}
+.bucket .b-label{font-size:9px;text-transform:uppercase;letter-spacing:.3px;margin-top:2px}
+
+/* FOLLOW-UP LOG */
+.fu-log{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
+.fu-log th{background:var(--tealL);color:var(--teal);padding:6px 8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2px;text-align:left;border:1px solid #B2DFDB}
+.fu-log td{padding:5px 8px;border:1px solid var(--bdr);font-size:11px}
+.fu-log input{width:100%;border:none;font-family:var(--bd);font-size:11px;padding:2px;background:transparent}
+.fu-log input:focus{outline:none;background:var(--tealL)}
+.fu-log input.ok{background:var(--grnL)}.fu-log input.er{background:var(--redL)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:9px 20px;border-radius:18px;border:none;font-family:var(--bd);font-size:12px;font-weight:600;cursor:pointer;transition:.3s var(--ease)}
+.btn-p{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 3px 12px rgba(23,86,142,.2)}.btn-p:hover{transform:translateY(-2px)}
+.btn-g{background:var(--grn);color:#fff}.btn-g:hover{background:var(--grn2)}
+.btn-comp{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border-radius:var(--r);border:2px solid var(--grn);background:var(--grnL);color:var(--grn2);font-family:var(--bd);font-size:14px;font-weight:700;cursor:pointer;margin-top:20px}
+.btn-comp:hover{background:var(--grn);color:#fff}.btn-comp.dn{background:var(--grn);color:#fff;cursor:default}
+
+/* TIMER */
+.timer{font-family:var(--mn);font-size:22px;font-weight:700;color:var(--red);text-align:center;margin:10px 0}
+
+/* REVIEW CARD */
+.rv{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:14px;margin:6px 0;transition:.2s}
+.rv:hover{border-color:var(--pri);box-shadow:var(--shd)}
+.rv h5{font-size:12px;font-weight:700;color:var(--pri);margin-bottom:3px}.rv p{font-size:12px;color:var(--tx2)}
+
+/* TOAST */
+.toast{position:fixed;top:60px;right:16px;padding:8px 14px;border-radius:var(--r);background:var(--grn);color:#fff;font-weight:700;font-size:11px;z-index:9999;transform:translateX(120%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shd2)}.toast.show{transform:translateX(0)}
+
+/* FOOTER */
+.ftr{text-align:center;padding:16px;font-size:9px;color:var(--tx3);border-top:1px solid var(--bdr);background:var(--card)}
+
+.mob{display:none;padding:4px;border:none;background:0;cursor:pointer;color:var(--tx);font-size:16px}
+@media(max-width:768px){.hdr-st{display:none}.mob{display:block}.mn{padding:12px 10px 50px}.sh{padding:18px 10px}.sh h2{font-size:18px}.cd{padding:14px}.nb{padding:6px 8px;font-size:10px}.buckets{flex-direction:column}.ag-tbl{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast">+10!</div>
+
+<header class="hdr">
+<div class="hdr-in">
+<div class="hdr-logo"><h1>Aging Reports & A/R Follow-Up Mastery Lab</h1><span>CBCS Exam Prep · Interactive Training</span></div>
+<div class="hdr-st">
+<div class="pl pl-s">⭐ <span id="sN">0</span></div>
+<div class="pl pl-k">🔥 <span id="kN">0</span></div>
+<div class="pl pl-b">🏅 <span id="bN">0</span></div>
+<button class="snd" onclick="tS()" id="sB">🔊</button>
+</div>
+<button class="mob" onclick="document.querySelector('.hdr-st').style.display=document.querySelector('.hdr-st').style.display==='flex'?'none':'flex'">☰</button>
+</div>
+<div class="gp"><div class="gp-f" id="gF"></div></div>
+</header>
+
+<nav class="nav-w"><div class="nav" id="nv">
+<button class="nb a" data-t="0"><span class="tn">1</span>Welcome</button>
+<button class="nb" data-t="1"><span class="tn">2</span>Aging Reports</button>
+<button class="nb" data-t="2"><span class="tn">3</span>A/R Basics</button>
+<button class="nb" data-t="3"><span class="tn">4</span>Dates & Buckets</button>
+<button class="nb" data-t="4"><span class="tn">5</span>Reading the Report</button>
+<button class="nb" data-t="5"><span class="tn">6</span>Follow-Up Tools</button>
+<button class="nb" data-t="6"><span class="tn">7</span>Case Practice</button>
+<button class="nb" data-t="7"><span class="tn">8</span>Challenge</button>
+<button class="nb" data-t="8"><span class="tn">9</span>Rapid Review</button>
+</div></nav>
+
+<main class="mn">
+
+<!-- ===== P0: WELCOME ===== -->
+<div class="pn a" id="p0">
+<div class="sh" style="background:linear-gradient(135deg,var(--priL),#FFF,var(--tealL))">
+<h2>Welcome to the Aging Report Mastery Lab</h2>
+<p>Master aging reports, accounts receivable, follow-up timing, and the critical thinking billers need to keep claims moving.</p>
+</div>
+<div class="cd" style="text-align:center">
+<h3>🎯 What You'll Learn</h3>
+<p style="font-size:13px;color:var(--tx2);margin-bottom:14px">How to read aging reports · What aging buckets mean · How to prioritize follow-up · What actions to take at each stage · How to use follow-up logs and tracking tools · Case-based decision-making</p>
+<button class="btn btn-p" onclick="go(1)">▶ Start Learning</button>
+</div>
+<button class="btn-comp" id="c0" onclick="cs(0)">✓ Mark Welcome Complete</button>
+</div>
+
+<!-- ===== P1: AGING REPORTS MADE CLEAR ===== -->
+<div class="pn" id="p1">
+<div class="sh" style="background:linear-gradient(135deg,var(--grnL),#FFF,var(--priL))">
+<h2>Aging Reports Made Clear</h2>
+<p>Understand what an aging report is, why billers rely on it, and what it reveals about unpaid claims.</p>
+</div>
+
+<div class="cd"><h3>What Is an Aging Report?</h3>
+<p style="font-size:13px;color:var(--tx2)">An aging report (also called an <strong>accounts receivable aging report</strong> or <strong>A/R aging report</strong>) is a financial report that lists all outstanding balances owed to the practice — organized by how long the balance has been unpaid. It shows every claim or patient balance that hasn't been fully collected, grouped by the number of days since the claim was billed.</p>
+<div class="cl info"><div class="cl-l">Why It Matters</div>
+<p>The aging report is the biller's <strong>primary tool</strong> for identifying claims that need follow-up. Without it, overdue claims go unnoticed, money is lost, and filing deadlines are missed.</p></div>
+</div>
+
+<div class="qz" id="q1a"><h4>🧠 What does an aging report track?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,true,'q1a','Correct! The aging report tracks outstanding (unpaid) balances and organizes them by how long they\'ve been unpaid — helping billers prioritize follow-up.','aging')">Outstanding balances organized by how long they've been unpaid</button>
+<button class="op" onclick="chk(this,false,'q1a','Patient demographics are tracked in registration systems, not the aging report. The aging report focuses on unpaid money.','aging')">Patient demographics and addresses</button>
+<button class="op" onclick="chk(this,false,'q1a','Procedure codes are part of the claim itself. The aging report tracks the financial status of claims — what\'s still owed.','aging')">CPT codes submitted on claims</button>
+</div><div class="fb" id="q1a-fb"></div></div>
+
+<div class="qz" id="q1b"><h4>A claim was billed 45 days ago and still hasn't been paid. Where would you find this information?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q1b','The fee schedule shows prices, not unpaid claim status.','aging')">Fee schedule</button>
+<button class="op" onclick="chk(this,true,'q1b','Correct! The aging report lists all unpaid claims and shows how many days each has been outstanding. A 45-day-old unpaid claim would appear in the 31–60 day aging bucket.','aging')">Aging report</button>
+<button class="op" onclick="chk(this,false,'q1b','The encounter form records services at the time of the visit, not ongoing payment status.','aging')">Encounter form</button>
+</div><div class="fb" id="q1b-fb"></div></div>
+
+<button class="btn-comp" id="c1" onclick="cs(1)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P2: A/R BASICS ===== -->
+<div class="pn" id="p2">
+<div class="sh" style="background:linear-gradient(135deg,var(--orgL),#FFF,var(--goldL))">
+<h2>Accounts Receivable & Why It Matters</h2>
+<p>Understand A/R, why delayed follow-up is costly, and how unpaid claims affect the practice.</p>
+</div>
+
+<div class="cd"><h3>What Is Accounts Receivable?</h3>
+<p style="font-size:13px;color:var(--tx2)"><strong>Accounts receivable (A/R)</strong> is the total amount of money owed to the practice for services that have been provided but not yet fully paid. Every unpaid or partially paid claim contributes to A/R. The goal of A/R management is to collect as much as possible, as quickly as possible.</p>
+<div class="cl warn"><div class="cl-l">⚠ Why Delays Are Costly</div>
+<p>The longer a claim sits unpaid, the <strong>less likely it is to be collected</strong>. Industry data shows that collection rates drop significantly after 90 days. After 120 days, many claims become extremely difficult or impossible to collect — especially if payer filing deadlines have passed.</p></div>
+</div>
+
+<div class="qz" id="q2a"><h4>What does "accounts receivable" represent?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q2a','That would be accounts PAYABLE — money the practice owes to others. A/R is money owed TO the practice.','ar')">Money the practice owes to vendors</button>
+<button class="op" onclick="chk(this,true,'q2a','Correct! A/R is the money owed TO the practice for services already rendered. It includes all unpaid payer and patient balances.','ar')">Money owed TO the practice for services already provided</button>
+<button class="op" onclick="chk(this,false,'q2a','The bank balance is separate from A/R. A/R specifically tracks uncollected revenue from services.','ar')">The practice\'s bank account balance</button>
+</div><div class="fb" id="q2a-fb"></div></div>
+
+<div class="qz" id="q2b"><h4>Why does a high A/R balance over 90 days signal a problem?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q2b','A/R age doesn\'t indicate patient count — it shows how well the practice collects revenue.','ar')">It means the practice has too many patients</button>
+<button class="op" onclick="chk(this,true,'q2b','Correct! Claims over 90 days are increasingly unlikely to be collected. They may also be approaching or past payer filing deadlines. High aged A/R means revenue is stuck and may be lost permanently.','ar')">It means a large amount of revenue may be uncollectable — claims are at risk of being lost</button>
+<button class="op" onclick="chk(this,false,'q2b','90+ day A/R doesn\'t reflect coding quality — it reflects follow-up effectiveness.','ar')">It means the codes being submitted are wrong</button>
+</div><div class="fb" id="q2b-fb"></div></div>
+
+<button class="btn-comp" id="c2" onclick="cs(2)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P3: DATES, BUCKETS, FOLLOW-UP TIMING ===== -->
+<div class="pn" id="p3">
+<div class="sh" style="background:linear-gradient(135deg,var(--goldL),#FFF,var(--orgL))">
+<h2>Dates, Buckets & Follow-Up Timing</h2>
+<p>Learn how aging buckets work, what dates matter, and when follow-up should happen.</p>
+</div>
+
+<div class="cd"><h3>The Aging Buckets</h3>
+<p style="font-size:12px;color:var(--tx2);margin-bottom:10px">Claims are grouped into time-based categories called <strong>aging buckets</strong>. Each bucket represents how many days the balance has been outstanding.</p>
+<div class="buckets">
+<div class="bucket b0"><span class="b-days">0–30</span><span class="b-label">Current</span><div style="font-size:10px;margin-top:4px">Normal processing window</div></div>
+<div class="bucket b31"><span class="b-days">31–60</span><span class="b-label">Attention</span><div style="font-size:10px;margin-top:4px">Follow up with payer</div></div>
+<div class="bucket b61"><span class="b-days">61–90</span><span class="b-label">Overdue</span><div style="font-size:10px;margin-top:4px">Escalate — investigate cause</div></div>
+<div class="bucket b91"><span class="b-days">91–120</span><span class="b-label">Critical</span><div style="font-size:10px;margin-top:4px">Urgent follow-up needed</div></div>
+<div class="bucket b120"><span class="b-days">120+</span><span class="b-label">Severe Risk</span><div style="font-size:10px;margin-top:4px">May be past filing deadline</div></div>
+</div></div>
+
+<div class="cl think"><div class="cl-l">🧠 Key Distinction</div>
+<p><strong>Timely filing</strong> = the deadline to SUBMIT the original claim to the payer (varies by payer, often 90 days to 1 year from DOS).<br>
+<strong>Timely follow-up</strong> = how quickly you CHECK on and WORK unpaid claims. Best practice: follow up on unpaid claims by 30–45 days after submission.</p></div>
+
+<div class="qz" id="q3a"><h4>A claim was billed on March 1. Today is April 15. Which aging bucket is it in?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q3a','0-30 days would be March 1 through March 31. April 15 is beyond 30 days.','buckets')">0–30 days (Current)</button>
+<button class="op" onclick="chk(this,true,'q3a','Correct! March 1 to April 15 is 45 days — placing this claim in the 31–60 day bucket. This is the point where follow-up should begin if no payment has been received.','buckets')">31–60 days (Attention)</button>
+<button class="op" onclick="chk(this,false,'q3a','61-90 would be late April through late May. April 15 is only 45 days out.','buckets')">61–90 days (Overdue)</button>
+</div><div class="fb" id="q3a-fb"></div></div>
+
+<div class="qz" id="q3b"><h4>What is the difference between "timely filing" and "timely follow-up"?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q3b','They are two different concepts — filing is about submission, follow-up is about checking on claims after submission.','buckets')">They mean the same thing</button>
+<button class="op" onclick="chk(this,true,'q3b','Correct! Timely filing is the payer\'s deadline to submit the claim initially. Timely follow-up is the practice\'s responsibility to check on and work unpaid claims after submission. Both matter — missing either one risks lost revenue.','buckets')">Filing = deadline to submit the claim; Follow-up = checking on and working unpaid claims after submission</button>
+<button class="op" onclick="chk(this,false,'q3b','Timely filing deadlines vary by payer and can range from 90 days to over a year. They are not always 30 days.','buckets')">Filing must happen within 30 days; follow-up has no deadline</button>
+</div><div class="fb" id="q3b-fb"></div></div>
+
+<div class="qz" id="q3c"><h4>A claim in the 91–120 day bucket hasn't been worked yet. What's the risk?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q3c','A/R over 90 days is a serious problem — not a normal part of operations.','buckets')">No risk — this is normal</button>
+<button class="op" onclick="chk(this,false,'q3c','Payers don\'t automatically reprocess old claims. The biller must take action.','buckets')">The payer will reprocess it automatically</button>
+<button class="op" onclick="chk(this,true,'q3c','Correct! At 91–120 days, the claim may be approaching or past the payer\'s timely filing deadline. Collection likelihood drops sharply. The revenue may be permanently lost if action isn\'t taken immediately.','buckets')">The claim may pass the payer's filing deadline — revenue could be permanently lost</button>
+</div><div class="fb" id="q3c-fb"></div></div>
+
+<button class="btn-comp" id="c3" onclick="cs(3)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P4: READING THE AGING REPORT ===== -->
+<div class="pn" id="p4">
+<div class="sh" style="background:linear-gradient(135deg,var(--priL),#FFF,var(--orgL))">
+<h2>Reading the Aging Report</h2>
+<p>Practice interpreting a realistic aging report — identify what needs attention and decide what to do.</p>
+</div>
+
+<div class="cd"><h3>📊 Sample Aging Report</h3>
+<p style="font-size:11px;color:var(--tx2);margin-bottom:8px">Study this report carefully. Answer the questions below it.</p>
+<div style="overflow-x:auto">
+<table class="ag-tbl">
+<thead><tr><th>Patient</th><th>Payer</th><th>DOS</th><th>Billed Date</th><th>Charge</th><th>Paid</th><th>Balance</th><th>Days</th><th>Bucket</th></tr></thead>
+<tbody>
+<tr class="bucket-current"><td>Adams, J.</td><td>Aetna</td><td>03/20/25</td><td>03/22/25</td><td class="money">$180</td><td class="money">$0</td><td class="money">$180</td><td>22</td><td>0-30</td></tr>
+<tr class="bucket-31"><td>Brooks, M.</td><td>BCBS</td><td>02/15/25</td><td>02/18/25</td><td class="money">$420</td><td class="money">$0</td><td class="money">$420</td><td>54</td><td>31-60</td></tr>
+<tr class="bucket-61"><td>Chen, L.</td><td>UHC</td><td>01/08/25</td><td>01/10/25</td><td class="money">$650</td><td class="money">$200</td><td class="money">$450</td><td>83</td><td>61-90</td></tr>
+<tr class="bucket-91"><td>Davis, R.</td><td>Cigna</td><td>11/22/24</td><td>11/25/24</td><td class="money">$310</td><td class="money">$0</td><td class="money">$310</td><td>129</td><td>120+</td></tr>
+<tr class="bucket-120"><td>Evans, T.</td><td>Medicare</td><td>10/05/24</td><td>10/08/24</td><td class="money">$890</td><td class="money">$0</td><td class="money">$890</td><td>177</td><td>120+</td></tr>
+<tr class="bucket-31"><td>Foster, K.</td><td>Patient</td><td>02/28/25</td><td>03/01/25</td><td class="money">$75</td><td class="money">$0</td><td class="money">$75</td><td>43</td><td>31-60</td></tr>
+</tbody></table></div></div>
+
+<div class="qz" id="q4a"><h4>Which claim should be worked FIRST based on this aging report?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q4a','Adams is in the 0-30 bucket — still within normal processing time. Older claims take priority.','reading')">Adams (22 days) — newest claim</button>
+<button class="op" onclick="chk(this,false,'q4a','Davis at 129 days is critical, but Evans at 177 days and $890 is the MOST urgent — highest dollar and oldest.','reading')">Davis (129 days, $310)</button>
+<button class="op" onclick="chk(this,true,'q4a','Correct! Evans is the oldest claim (177 days) with the highest balance ($890) and hasn\'t received any payment. At 120+ days, this claim is at severe risk of passing the filing deadline. This should be worked immediately — highest urgency based on both age and dollar amount.','reading')">Evans (177 days, $890) — oldest, highest balance, zero payment</button>
+</div><div class="fb" id="q4a-fb"></div></div>
+
+<div class="qz" id="q4b"><h4>Chen's claim shows $650 charged, $200 paid, $450 balance at 83 days. What does this likely mean?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q4b','The claim wasn\'t ignored — $200 was paid. The question is why the remaining $450 wasn\'t paid.','reading')">The claim was never submitted</button>
+<button class="op" onclick="chk(this,true,'q4b','Correct! A partial payment ($200 of $650) at 83 days suggests the payer processed part of the claim but either denied a portion, applied patient responsibility, or there\'s a secondary payer balance. The biller should review the EOB to determine why $450 remains and take the appropriate next step.','reading')">The payer partially paid — the biller needs to review the EOB to determine why $450 remains</button>
+<button class="op" onclick="chk(this,false,'q4b','You can\'t assume a coding error without reviewing the EOB. The partial payment could have multiple causes.','reading')">It was definitely a coding error</button>
+</div><div class="fb" id="q4b-fb"></div></div>
+
+<div class="qz" id="q4c"><h4>Foster has a $75 balance with the payer listed as &lsquo;Patient&rsquo; instead of an insurance company. What does this tell you?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,true,'q4c','Correct! When the payer column shows Patient, it means insurance has already processed the claim and this balance is the patient\'s responsibility — likely a copay, coinsurance, or deductible amount. The practice should send a patient statement and follow up on collection.','reading')">Insurance already paid their portion — the $75 is patient responsibility</button>
+<button class="op" onclick="chk(this,false,'q4c','If the payer is listed as Patient, insurance has already finished processing. This is not a pending insurance claim — it is a patient balance.','reading')">Insurance has not been billed yet</button>
+<button class="op" onclick="chk(this,false,'q4c','A $75 patient balance is a legitimate amount owed. The practice should pursue it through patient statements and standard collection procedures, not write it off.','reading')">It should be written off — too small to collect</button>
+</div><div class="fb" id="q4c-fb"></div></div>
+
+<!-- PRIORITIZATION ACTIVITY -->
+<div class="cd" style="border-left:4px solid var(--pur)">
+<span class="bg bg-p">Prioritization Activity</span>
+<h3 style="margin-top:8px">🏆 Rank These Claims: Which Gets Worked First?</h3>
+<p style="font-size:12px;color:var(--tx2);margin-bottom:12px">Look at the aging report above. Below are four claims from that report. Click them <strong>in the order you would work them</strong> — most urgent first. Think about age, dollar amount, and payment status.</p>
+
+<div id="rankArea">
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" id="rankChips">
+<button class="op" style="border-color:var(--pur);min-width:180px" id="rk0" onclick="rankPick(0)">🔴 Evans — 177 days, $890, $0 paid</button>
+<button class="op" style="border-color:var(--org);min-width:180px" id="rk1" onclick="rankPick(1)">🟠 Davis — 129 days, $310, $0 paid</button>
+<button class="op" style="border-color:var(--gold);min-width:180px" id="rk2" onclick="rankPick(2)">🟡 Chen — 83 days, $450 balance, partial pay</button>
+<button class="op" style="border-color:var(--pri);min-width:180px" id="rk3" onclick="rankPick(3)">🔵 Brooks — 54 days, $420, $0 paid</button>
+</div>
+
+<div style="margin-bottom:8px">
+<p style="font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:4px">Your Priority Order:</p>
+<div id="rankOrder" style="min-height:36px;padding:8px;border:2px dashed var(--bdr);border-radius:var(--r);font-size:12px;color:var(--tx3);font-style:italic">Click claims above in order of urgency — most urgent first</div>
+</div>
+
+<button class="btn btn-g" onclick="checkRank()" id="rankCheckBtn" style="display:none">✓ Check My Priority Order</button>
+<div id="rankFb" style="display:none;margin-top:10px"></div>
+</div>
+</div>
+
+<button class="btn-comp" id="c4" onclick="cs(4)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P5: FOLLOW-UP TOOLS ===== -->
+<div class="pn" id="p5">
+<div class="sh" style="background:linear-gradient(135deg,var(--tealL),#FFF,var(--purL))">
+<h2>Forms, Logs & Follow-Up Tools</h2>
+<p>Learn the tracking tools billers use to document follow-up actions and manage open claims.</p>
+</div>
+
+<div class="cd"><h3>The Claim Follow-Up Log</h3>
+<p style="font-size:12px;color:var(--tx2);margin-bottom:8px">A <strong>claim follow-up log</strong> (or A/R work log) tracks every action taken on an unpaid claim. It creates a paper trail that shows what was done, when, and what the next step is.</p>
+<div class="cl tip"><div class="cl-l">Why Documentation Matters</div>
+<p>Without notes, another biller (or you, weeks later) won't know what's already been done. Duplicate calls waste time. Missing deadlines costs money. The log keeps everyone on track.</p></div>
+</div>
+
+<div class="cd"><h3>📋 Sample Follow-Up Log</h3>
+<p style="font-size:11px;color:var(--tx2);margin-bottom:6px">Study this log entry for a claim that's been actively worked:</p>
+<div style="overflow-x:auto">
+<table class="fu-log">
+<thead><tr><th>Date</th><th>Patient</th><th>Payer</th><th>Claim #</th><th>Action Taken</th><th>Result</th><th>Next Step</th><th>Follow-Up Date</th></tr></thead>
+<tbody>
+<tr><td>03/15/25</td><td>Chen, L.</td><td>UHC</td><td>CLM-88421</td><td>Called payer re: partial payment</td><td>Rep said $450 denied — missing modifier</td><td>Correct modifier, resubmit</td><td>03/20/25</td></tr>
+<tr><td>03/20/25</td><td>Chen, L.</td><td>UHC</td><td>CLM-88421</td><td>Corrected claim resubmitted</td><td>Confirmation #UHC-99201</td><td>Check for payment in 30 days</td><td>04/20/25</td></tr>
+</tbody></table></div>
+<div class="cl info"><div class="cl-l">What Makes a Good Log Entry</div>
+<p>Every entry should include: <strong>date</strong>, <strong>who you contacted</strong>, <strong>what you learned</strong>, <strong>what action was taken</strong>, <strong>confirmation/reference number</strong> if applicable, and a <strong>specific next step with a follow-up date</strong>.</p></div>
+</div>
+
+<div class="qz" id="q5a"><h4>Why is it critical to record the payer representative's name or reference number when calling about a claim?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q5a','It\'s not about being polite — it\'s about documentation and accountability.','tools')">It's just good manners</button>
+<button class="op" onclick="chk(this,true,'q5a','Correct! Recording the rep\'s name and reference number creates an accountability trail. If the payer later says no one authorized a resubmission or gave that information, you have documented proof of the conversation. This is essential for appeals and dispute resolution.','tools')">It creates a documented accountability trail in case the payer disputes what was communicated</button>
+<button class="op" onclick="chk(this,false,'q5a','Reference numbers serve a critical documentation purpose beyond internal convenience.','tools')">It doesn't really matter — it's optional</button>
+</div><div class="fb" id="q5a-fb"></div></div>
+
+<!-- Practice: Fill in the log -->
+<div class="cd"><h3>🖊 Practice: Complete the Follow-Up Log</h3>
+<p style="font-size:11px;color:var(--tx2);margin-bottom:6px">The Davis claim ($310, Cigna, 129 days, zero payment) has never been followed up. You called Cigna today (04/12/25). The rep (ID: CG-4521) said the claim was denied for "patient not eligible on date of service." Fill in the log:</p>
+<div style="overflow-x:auto">
+<table class="fu-log">
+<thead><tr><th>Date</th><th>Patient</th><th>Payer</th><th>Action</th><th>Result</th><th>Next Step</th></tr></thead>
+<tbody><tr>
+<td><input id="fl1" data-a="04/12/25" placeholder="Today's date"></td>
+<td><input id="fl2" data-a="Davis, R." placeholder="Patient name"></td>
+<td><input id="fl3" data-a="Cigna" placeholder="Payer"></td>
+<td><input id="fl4" data-a="Called payer" placeholder="What you did"></td>
+<td><input id="fl5" data-a="Denied — patient not eligible" placeholder="What payer said"></td>
+<td><input id="fl6" data-a="Verify eligibility on DOS" placeholder="What to do next"></td>
+</tr></tbody></table></div>
+<button class="btn btn-g" onclick="chkLog()" style="margin-top:8px">✓ Check My Log</button>
+<div id="logRes" style="display:none;margin-top:8px"></div>
+</div>
+
+<button class="btn-comp" id="c5" onclick="cs(5)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P6: CASE PRACTICE ===== -->
+<div class="pn" id="p6">
+<div class="sh" style="background:linear-gradient(135deg,var(--orgL),#FFF,var(--redL))">
+<h2>Case Practice</h2>
+<p>Work through realistic A/R scenarios. Decide what to do and explain why.</p>
+</div>
+
+<!-- CASE 1 -->
+<div class="cd" style="border-left:4px solid var(--org)">
+<span class="bg bg-o">Case 1</span>
+<h3 style="margin-top:6px">The Forgotten Denial</h3>
+<p style="font-size:12px;color:var(--tx2)">A $520 claim to Aetna was denied 75 days ago for "invalid diagnosis code." The denial was never worked. The corrected claim has not been resubmitted. Aetna's timely filing limit for corrected claims is 90 days from the original remittance date.</p>
+</div>
+<div class="qz" id="q6a"><h4>Case 1: How many days remain before the filing deadline?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,true,'q6a','Correct! 90 days minus 75 days already elapsed = 15 days remaining. This is extremely urgent — the corrected claim must be resubmitted within 15 days or the $520 may be permanently lost.','cases')">15 days — this is urgent</button>
+<button class="op" onclick="chk(this,false,'q6a','75 days have ALREADY passed. The remaining time is 90 - 75 = 15 days.','cases')">75 days</button>
+<button class="op" onclick="chk(this,false,'q6a','90 days is the total deadline, not the remaining time. 75 days have already been used.','cases')">90 days — plenty of time</button>
+</div><div class="fb" id="q6a-fb"></div></div>
+
+<div class="qz" id="q6b"><h4>Case 1: What should the biller do RIGHT NOW?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q6b','Waiting until next month would likely push past the 90-day deadline. There are only 15 days left.','cases')">Wait until next month's follow-up cycle</button>
+<button class="op" onclick="chk(this,false,'q6b','Writing off $520 without attempting the correction is premature — there\'s still time to fix and resubmit.','cases')">Write off the $520</button>
+<button class="op" onclick="chk(this,true,'q6b','Correct! With only 15 days left, the biller must immediately correct the diagnosis code and resubmit the claim. Document the correction, note the deadline, and set a follow-up date to verify the corrected claim was received.','cases')">Immediately correct the diagnosis code and resubmit the claim today — document everything</button>
+</div><div class="fb" id="q6b-fb"></div></div>
+
+<!-- CASE 2 -->
+<div class="cd" style="border-left:4px solid var(--pur)">
+<span class="bg bg-p">Case 2</span>
+<h3 style="margin-top:6px">The Partial Payment Mystery</h3>
+<p style="font-size:12px;color:var(--tx2)">A $400 claim to BCBS was billed 60 days ago. BCBS paid $250 three weeks ago. The remaining $150 balance is still showing on the aging report. No EOB has been reviewed yet.</p>
+</div>
+<div class="qz" id="q6c"><h4>Case 2: What should the biller do first?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q6c','You can\'t bill the patient without first understanding WHY the balance remains. The EOB tells you.','cases')">Bill the patient $150 immediately</button>
+<button class="op" onclick="chk(this,true,'q6c','Correct! The EOB explains why only $250 was paid. The remaining $150 could be: patient responsibility (copay/coinsurance/deductible), a partial denial, a contractual adjustment, or a secondary insurance responsibility. The biller MUST review the EOB before deciding the next step.','cases')">Review the EOB to determine why $150 remains — it could be patient responsibility, a denial, or a secondary insurance balance</button>
+<button class="op" onclick="chk(this,false,'q6c','Calling the payer before reviewing the EOB wastes time — the answer is likely already in the EOB.','cases')">Call BCBS and ask why they only paid $250</button>
+</div><div class="fb" id="q6c-fb"></div></div>
+
+<!-- CASE 3 -->
+<div class="cd" style="border-left:4px solid var(--red)">
+<span class="bg bg-r">Case 3</span>
+<h3 style="margin-top:6px">The $890 Time Bomb</h3>
+<p style="font-size:12px;color:var(--tx2)">From the aging report you studied earlier: Evans, T. has an $890 Medicare claim at 177 days with zero payment. Medicare's timely filing limit is typically 12 months (365 days) from the date of service. The date of service was 10/05/2024.</p>
+</div>
+<div class="qz" id="q6d"><h4>Case 3: Is the filing deadline at immediate risk?</h4>
+<div class="os">
+<button class="op" onclick="chk(this,false,'q6d','Even though 365 days hasn\'t passed yet, 177 days with zero payment and zero follow-up is already a serious problem.','cases')">No — there are still about 188 days left, so it's fine</button>
+<button class="op" onclick="chk(this,true,'q6d','Correct! While the filing deadline isn\'t imminent (about 188 days remain), $890 sitting 177 days with ZERO payment and apparently no follow-up is a major red flag. The biller should investigate immediately: Was the claim received? Was it rejected? Is there a system issue? A claim this old with no response at all suggests it may never have been received by Medicare.','cases')">Not at the deadline yet, but 177 days with zero payment and no follow-up is a critical red flag — investigate immediately</button>
+</div><div class="fb" id="q6d-fb"></div></div>
+
+<button class="btn-comp" id="c6" onclick="cs(6)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P7: CHALLENGE MODE ===== -->
+<div class="pn" id="p7">
+<div class="sh" style="background:linear-gradient(135deg,var(--purL),#FFF,var(--roseL))">
+<h2>⚡ Challenge Mode</h2>
+<p>Test your skills under time pressure. Answer quickly and accurately.</p>
+</div>
+
+<div id="chalArea">
+<div style="text-align:center;margin:20px 0">
+<div class="timer" id="chalTimer">2:00</div>
+<button class="btn btn-p" id="chalStart" onclick="startChal()">⚡ Start Challenge</button>
+</div>
+<div id="chalQ" style="display:none">
+<div class="qz" style="border-color:var(--pur)">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<h4 id="cqTitle" style="margin:0">Question</h4>
+<span class="bg bg-p" id="cqNum">Q1/10</span>
+</div>
+<p id="cqText" style="margin-bottom:8px;font-size:13px"></p>
+<div class="os" id="cqOpts"></div>
+<div class="fb" id="cq-fb"></div>
+</div>
+</div>
+<div id="chalDone" style="display:none;text-align:center;padding:20px">
+<h3 style="font-family:var(--hd);margin-bottom:6px">Challenge Complete!</h3>
+<p style="font-size:18px;margin-bottom:10px">Score: <strong id="chalScore">0</strong>/10</p>
+<button class="btn btn-p" onclick="startChal()">🔄 Try Again</button>
+</div>
+</div>
+<button class="btn-comp" id="c7" onclick="cs(7)">✓ Mark Complete</button>
+</div>
+
+<!-- ===== P8: RAPID REVIEW ===== -->
+<div class="pn" id="p8">
+<div class="sh" style="background:linear-gradient(135deg,var(--tealL),#FFF,var(--grnL))">
+<h2>Rapid Review</h2>
+<p>Quick-reference cards for everything you've learned.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="rv"><h5>What Is an Aging Report?</h5><p>A financial report listing all outstanding balances organized by how long they've been unpaid.</p></div>
+<div class="rv"><h5>What Is A/R?</h5><p>Accounts receivable — total money owed to the practice for services already provided.</p></div>
+<div class="rv"><h5>Aging Buckets</h5><p>0-30 (Current) · 31-60 (Follow up) · 61-90 (Overdue) · 91-120 (Critical) · 120+ (Severe risk)</p></div>
+<div class="rv"><h5>Timely Filing vs Follow-Up</h5><p>Filing = deadline to submit. Follow-up = checking on unpaid claims after submission.</p></div>
+<div class="rv"><h5>Prioritize by</h5><p>Oldest claims first · Highest dollar amounts · Approaching deadlines · Zero-payment claims</p></div>
+<div class="rv"><h5>Before Calling the Payer</h5><p>Review the EOB first. Check claim status. Gather all reference numbers. Know the question.</p></div>
+<div class="rv"><h5>Follow-Up Log Must Include</h5><p>Date · Payer · Action · Result · Rep name/ID · Reference # · Next step · Follow-up date</p></div>
+<div class="rv"><h5>Red Flags on Aging Reports</h5><p>120+ days · Zero payment · No follow-up notes · Approaching deadlines · High-dollar balances</p></div>
+<div class="rv"><h5>Patient Balance vs Payer Balance</h5><p>Payer = insurance owes. Patient = insurance processed, remainder is patient's responsibility.</p></div>
+<div class="rv"><h5>Why Delays Kill Revenue</h5><p>Collection rates drop sharply after 90 days. Filing deadlines can expire. Revenue is permanently lost.</p></div>
+<div class="rv"><h5>Partial Payment = Review EOB</h5><p>Don't assume. Check: denial? Patient responsibility? Secondary insurance? Contractual adjustment?</p></div>
+<div class="rv"><h5>When to Escalate</h5><p>60+ days: investigate cause. 90+ days: urgent action. 120+ days: may need supervisor/appeal.</p></div>
+</div>
+
+<button class="btn-comp" id="c8" onclick="cs(8)">✓ Mark Complete</button>
+</div>
+
+</main>
+
+<footer class="ftr">© Hilary Homaii. All rights reserved.</footer>
+
+<script>
+let sc=0,strk=0,bdg=0,sOn=true,cor=0;
+const cats={aging:0,ar:0,buckets:0,reading:0,tools:0,cases:0};
+const catMax={aging:2,ar:2,buckets:3,reading:4,tools:1,cases:4};
+const comp=new Set();
+let actx=null;
+function gC(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx}
+function tn(f,d,t='sine',v=.08){if(!sOn)return;try{const c=gC(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function sOk(){tn(523,.1);setTimeout(()=>tn(659,.1),70);setTimeout(()=>tn(784,.12),140)}
+function sNo(){tn(330,.18,'sine',.06)}
+function sDn(){tn(523,.08);setTimeout(()=>tn(659,.08),50);setTimeout(()=>tn(784,.08),100);setTimeout(()=>tn(1047,.18),150)}
+function tS(){sOn=!sOn;document.getElementById('sB').textContent=sOn?'🔊':'🔇'}
+
+function aP(n,cat){sc+=n;cor++;if(cat)cats[cat]=(cats[cat]||0)+1;strk++;document.getElementById('sN').textContent=sc;document.getElementById('kN').textContent=strk;const t=document.getElementById('toast');t.textContent=`+${n}`;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400);sOk()}
+function rS(){strk=0;document.getElementById('kN').textContent=0}
+
+function go(i){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('a',parseInt(b.dataset.t)===i));
+  document.querySelectorAll('.pn').forEach(p=>{const pi=parseInt(p.id.replace('p',''));p.classList.toggle('a',pi===i)});
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('gF').style.width=Math.round((i+1)/9*100)+'%';
+}
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>go(parseInt(b.dataset.t))));
+
+function chk(btn,correct,qid,rat,cat){
+  const par=btn.parentElement;const fb=document.getElementById(qid+'-fb');
+  par.querySelectorAll('.op').forEach(o=>o.classList.add('x'));
+  if(correct){btn.classList.add('c');fb.className='fb c';fb.textContent=rat;aP(10,cat)}
+  else{btn.classList.add('w');fb.className='fb w';fb.textContent=rat;rS();sNo()}
+}
+
+function cs(i){if(comp.has(i))return;comp.add(i);const b=document.getElementById('c'+i);b.classList.add('dn');b.textContent='✓ Complete!';document.querySelector(`.nb[data-t="${i}"]`)?.classList.add('d');aP(20);sDn();if(comp.size>=9){bdg++;document.getElementById('bN').textContent=bdg}}
+
+// PRIORITIZATION RANKING ACTIVITY
+const rankNames=['Evans — 177 days, $890','Davis — 129 days, $310','Chen — 83 days, $450','Brooks — 54 days, $420'];
+const correctOrder=[0,1,2,3]; // Evans first, then Davis, Chen, Brooks
+let userOrder=[];
+
+function rankPick(idx){
+  if(userOrder.includes(idx))return;
+  userOrder.push(idx);
+  document.getElementById('rk'+idx).classList.add('x');
+  document.getElementById('rk'+idx).style.opacity='0.4';
+
+  const orderDiv=document.getElementById('rankOrder');
+  orderDiv.style.fontStyle='normal';
+  orderDiv.style.color='var(--tx)';
+  orderDiv.innerHTML=userOrder.map((id,pos)=>{
+    const colors=['🔴','🟠','🟡','🔵'];
+    const emoji=['1️⃣','2️⃣','3️⃣','4️⃣'];
+    return `<span style="display:inline-block;margin:2px 4px;padding:3px 10px;border-radius:12px;background:var(--priL);font-size:11px;font-weight:600">${emoji[pos]} ${rankNames[id]}</span>`;
+  }).join('');
+
+  if(userOrder.length>=4){
+    document.getElementById('rankCheckBtn').style.display='inline-flex';
+  }
+}
+
+function checkRank(){
+  const fb=document.getElementById('rankFb');
+  fb.style.display='block';
+
+  const isCorrect=userOrder[0]===0 && userOrder[1]===1 && userOrder[2]===2 && userOrder[3]===3;
+  // Also accept Evans first, then any reasonable order for the rest
+  const evansFirst=userOrder[0]===0;
+
+  if(isCorrect){
+    fb.innerHTML=`<div class="cl tip"><div class="cl-l">🎉 Perfect Priority Order!</div>
+    <p><strong>1. Evans (177 days, $890, $0 paid)</strong> — Oldest claim + highest dollar amount + zero payment = MOST urgent. At 177 days, this claim is deep in the 120+ danger zone.</p>
+    <p style="margin-top:6px"><strong>2. Davis (129 days, $310, $0 paid)</strong> — Also 120+ days with zero payment. Lower dollar than Evans but still critically overdue.</p>
+    <p style="margin-top:6px"><strong>3. Chen (83 days, $450 balance)</strong> — In the 61-90 overdue bucket with a large remaining balance. Partial payment means the EOB needs review.</p>
+    <p style="margin-top:6px"><strong>4. Brooks (54 days, $420, $0 paid)</strong> — In the 31-60 bucket. Follow-up should begin, but it's less urgent than the older claims.</p>
+    <p style="margin-top:8px;font-weight:700;color:var(--pri)">🧠 The Rule: Prioritize by AGE first (oldest = most at risk), then by DOLLAR AMOUNT (highest = most revenue at stake), then by PAYMENT STATUS (zero payment = needs investigation). When two claims are close in age, the higher dollar claim takes priority.</p></div>`;
+    aP(20,'reading');
+  }else if(evansFirst){
+    fb.innerHTML=`<div class="cl warn"><div class="cl-l">Good Start — Evans Is Correct as #1!</div>
+    <p>You correctly identified Evans as the most urgent. The ideal order considers <strong>age first, then dollar amount</strong>:</p>
+    <p style="margin-top:6px"><strong>1. Evans (177 days, $890)</strong> — Oldest + highest dollar ✓</p>
+    <p><strong>2. Davis (129 days, $310)</strong> — Next oldest, also 120+</p>
+    <p><strong>3. Chen (83 days, $450)</strong> — Overdue bucket, partial payment needs investigation</p>
+    <p><strong>4. Brooks (54 days, $420)</strong> — Attention bucket, but least urgent of the four</p>
+    <p style="margin-top:8px;font-weight:700;color:var(--pri)">🧠 The Rule: Age is the strongest urgency factor because older claims risk passing filing deadlines. Within similar age ranges, higher dollar amounts take priority because more revenue is at stake.</p></div>`;
+    aP(10,'reading');
+  }else{
+    fb.innerHTML=`<div class="cl danger"><div class="cl-l">Let's Rethink the Priority</div>
+    <p>The most urgent claim should be <strong>Evans (177 days, $890, $0 paid)</strong>. Here's why:</p>
+    <p style="margin-top:6px"><strong>Age is the #1 urgency factor.</strong> Evans at 177 days is the oldest claim by far — it's deep in the 120+ bucket where filing deadlines are at serious risk. Every day of delay makes collection less likely.</p>
+    <p style="margin-top:6px"><strong>Dollar amount is the #2 factor.</strong> Evans also has the highest balance ($890). Losing this claim means losing the most revenue.</p>
+    <p style="margin-top:6px"><strong>Zero payment is a red flag.</strong> After 177 days with no payment at all, something may be fundamentally wrong — the claim may never have been received.</p>
+    <p style="margin-top:8px;font-weight:700;color:var(--pri)">🧠 Correct order: Evans (177d) → Davis (129d) → Chen (83d) → Brooks (54d). Age drives urgency. Dollar amount breaks ties.</p></div>`;
+    rS();sNo();
+  }
+
+  document.getElementById('rankCheckBtn').style.display='none';
+}
+
+function chkLog(){
+  const ids=['fl1','fl2','fl3','fl4','fl5','fl6'];
+  let c=0;
+  const answers={fl1:'04/12/25',fl2:'davis',fl3:'cigna',fl4:'called',fl5:'denied',fl6:'verify'};
+  ids.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const val=(el.value||'').toLowerCase().trim();
+    const key=answers[id];
+    if(val.includes(key)){c++;el.classList.remove('er');el.classList.add('ok')}
+    else{el.classList.remove('ok');el.classList.add('er')}
+  });
+  const r=document.getElementById('logRes');r.style.display='block';
+  if(c>=4){
+    r.innerHTML=`<div class="cl tip"><div class="cl-l">🎉 Good Work!</div>${c}/${ids.length} fields match. Your log entry documents the date, patient, payer, action taken, the denial reason, and the critical next step: verify eligibility on the date of service before resubmitting.</div>`;aP(15,'tools')
+  }else{
+    r.innerHTML=`<div class="cl warn"><div class="cl-l">Review Your Entries</div>${c}/${ids.length} match. Key answers: Date: 04/12/25 · Patient: Davis, R. · Payer: Cigna · Action: Called payer · Result: Denied — patient not eligible · Next: Verify eligibility on DOS.</div>`
+  }
+}
+
+// CHALLENGE
+const chalQs=[
+  {q:'A claim at 95 days with zero payment is in which aging bucket?',opts:['0-30','31-60','61-90','91-120'],ans:3,rat:'91-120 days. This is a critical bucket requiring urgent follow-up.'},
+  {q:'What is the biller\'s PRIMARY tool for identifying unpaid claims?',opts:['Fee schedule','Aging report','Encounter form','Superbill'],ans:1,rat:'The aging report lists all outstanding balances by age.'},
+  {q:'What does A/R stand for?',opts:['Accounts Receivable','Audit Report','Authorization Required','Annual Review'],ans:0,rat:'Accounts Receivable — money owed to the practice.'},
+  {q:'A claim denied 80 days ago with a 90-day corrected filing limit. How many days remain?',opts:['80 days','90 days','10 days','30 days'],ans:2,rat:'90 - 80 = 10 days. Extremely urgent — act immediately.'},
+  {q:'Before calling a payer about an unpaid claim, what should you do first?',opts:['Bill the patient','Review the EOB','Submit an appeal','Write off the balance'],ans:1,rat:'Always review the EOB first — it may already explain the issue.'},
+  {q:'Which claim should be prioritized: $200 at 40 days or $800 at 110 days?',opts:['$200 at 40 days','$800 at 110 days','Both equally','Neither — wait longer'],ans:1,rat:'$800 at 110 days — higher dollar amount AND much older. Urgency increases with age and amount.'},
+  {q:'Timely filing is the deadline to:',opts:['Follow up on claims','Submit the original claim to the payer','Send a patient statement','Post the payment'],ans:1,rat:'Timely filing = the deadline to submit the claim. Missing it = permanent loss.'},
+  {q:'A follow-up log entry should always include:',opts:['Only the date','Date, action, result, and next step','Just the payer name','Nothing — logs are optional'],ans:1,rat:'Every entry needs: date, action taken, result, and a specific next step with follow-up date.'},
+  {q:'If "Patient" appears in the payer column of an aging report, it means:',opts:['The claim hasn\'t been submitted','Insurance denied everything','The balance is the patient\'s responsibility','A coding error occurred'],ans:2,rat:'Patient in the payer column = insurance processed, remainder is patient responsibility.'},
+  {q:'What happens to collection rates after claims age past 120 days?',opts:['They improve','They stay the same','They drop dramatically','They double'],ans:2,rat:'Collection rates drop sharply after 90-120 days. Revenue may be permanently lost.'}
+];
+let chalIdx=0,chalCor=0,chalInt=null;
+
+function startChal(){
+  chalIdx=0;chalCor=0;
+  document.getElementById('chalDone').style.display='none';
+  document.getElementById('chalStart').style.display='none';
+  document.getElementById('chalQ').style.display='block';
+  showCQ();
+  let secs=120;document.getElementById('chalTimer').textContent='2:00';
+  clearInterval(chalInt);
+  chalInt=setInterval(()=>{secs--;const m=Math.floor(secs/60),s=secs%60;document.getElementById('chalTimer').textContent=`${m}:${s.toString().padStart(2,'0')}`;if(secs<=0){clearInterval(chalInt);endChal()}},1000);
+}
+
+function showCQ(){
+  if(chalIdx>=chalQs.length){endChal();return}
+  const q=chalQs[chalIdx];
+  document.getElementById('cqNum').textContent=`Q${chalIdx+1}/${chalQs.length}`;
+  document.getElementById('cqText').textContent=q.q;
+  const od=document.getElementById('cqOpts');od.innerHTML='';
+  document.getElementById('cq-fb').className='fb';document.getElementById('cq-fb').textContent='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='op';b.textContent=o;b.onclick=()=>chalAns(i);od.appendChild(b)});
+}
+
+function chalAns(i){
+  const q=chalQs[chalIdx];const fb=document.getElementById('cq-fb');
+  document.querySelectorAll('#cqOpts .op').forEach(b=>b.classList.add('x'));
+  if(i===q.ans){
+    document.querySelectorAll('#cqOpts .op')[i].classList.add('c');
+    fb.className='fb c';fb.textContent='Correct! '+q.rat;chalCor++;aP(10)
+  }else{
+    document.querySelectorAll('#cqOpts .op')[i].classList.add('w');
+    document.querySelectorAll('#cqOpts .op')[q.ans].classList.add('c');
+    fb.className='fb w';fb.textContent='Incorrect. '+q.rat;rS();sNo()
+  }
+  setTimeout(()=>{chalIdx++;showCQ()},1500);
+}
+
+function endChal(){
+  clearInterval(chalInt);
+  document.getElementById('chalQ').style.display='none';
+  document.getElementById('chalDone').style.display='block';
+  document.getElementById('chalScore').textContent=chalCor;
+  document.getElementById('chalStart').style.display='inline-flex';
+  if(chalCor>=8){bdg++;document.getElementById('bN').textContent=bdg}
+}
+</script>
+</body>
+</html>
