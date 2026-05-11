@@ -142,6 +142,11 @@ main{width:min(96vw,1720px);max-width:none;margin:0 auto;padding:28px 26px 58px}
 .inspect-result{display:none;margin-top:12px;border-radius:18px;padding:14px;background:#f7fbff;border:1px solid #cbe3f7;font-size:13px}
 .inspect-result.show{display:block}
 .inspect-result .good{color:var(--grn2);font-weight:800}.inspect-result .bad{color:var(--red2);font-weight:800}
+.inspect-explain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.inspect-explain .ans{padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #d9e7f5;font-size:12px;line-height:1.45}
+.inspect-explain .ans b{display:block;margin-bottom:3px}.inspect-explain .yes{border-left:5px solid var(--grn);}.inspect-explain .no{border-left:5px solid var(--red);}
+@media(max-width:640px){.inspect-explain{grid-template-columns:1fr}}
+
 .comparegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .comparecard{border-radius:20px;padding:15px;border:1px solid rgba(0,0,0,.08);box-shadow:0 5px 14px rgba(0,0,0,.045)}
 .comparecard h4{font-family:var(--hd);font-size:22px;margin-bottom:5px;color:#201713}.comparecard p{font-size:13px;color:#312b25}
@@ -282,16 +287,16 @@ main{width:min(96vw,1720px);max-width:none;margin:0 auto;padding:28px 26px 58px}
     <h3>Inspection Activity: What Can You Find on This Aging Report?</h3>
     <p>Check every item you can actually find in the report above. Some choices sound related to billing, but they do not belong on an aging report.</p>
     <div class="checkgrid" id="agingChecklist">
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Patient name</b><small>Example: Allen, Brown, Chen, Davis, Evans</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Third-party payer</b><small>Example: Aetna, BCBS, UHC, Cigna, Medicare</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Claim number</b><small>Tracking number for the claim</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Date of service and billed date</b><small>When care happened and when claim was billed</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Charge, paid amount, and balance</b><small>Financial amounts related to the claim</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Days outstanding and age bucket</b><small>How long the balance has been unpaid</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="no"><span><b>Upcoming missed appointments</b><small>This belongs to scheduling, not aging reports</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="no"><span><b>Full clinical progress note</b><small>This belongs to the medical record</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="no"><span><b>Every completed payer payment</b><small>This is better shown in payment reports or EOB posting</small></span></label>
-      <label class="checkitem"><input type="checkbox" value="no"><span><b>Office rent and vendor bills</b><small>This belongs to accounts payable, not A/R aging</small></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Patient name</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Third-party payer</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Claim number</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Date of service and billed date</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Charge, paid amount, and balance</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="yes"><span><b>Days outstanding and age bucket</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="no"><span><b>Upcoming missed appointments</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="no"><span><b>Full clinical progress note</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="no"><span><b>Every completed payer payment</b></span></label>
+      <label class="checkitem"><input type="checkbox" value="no"><span><b>Office rent and vendor bills</b></span></label>
     </div>
     <button class="btn alt" onclick="checkInspection()">Check My Selections</button>
     <div class="inspect-result" id="inspectResult"></div>
@@ -593,10 +598,22 @@ function answer(btn,ok,qid,rat,cat){
   else{btn.classList.add('w'); fb.className='fb w'; fb.textContent='Not yet. '+rat;}
   update();
 }
+const balancedPositions=[2,0,3,1,1,3,0,2,3,1,0,2,1,3,2,0];
+function balancedChoices(q,i,cat){
+  const items=q.o.map((text,j)=>({text,ok:j===q.a}));
+  const correct=items.find(x=>x.ok);
+  const distractors=items.filter(x=>!x.ok);
+  const spin=(cat.length+i*2)%Math.max(1,distractors.length);
+  const rotated=distractors.slice(spin).concat(distractors.slice(0,spin));
+  const target=balancedPositions[(cat.length+i)%balancedPositions.length] % items.length;
+  const arranged=rotated.slice(0,items.length-1);
+  arranged.splice(target,0,correct);
+  return arranged;
+}
 function qwrap(q,i,cat){
   const id=cat.replace(/\s+/g,'')+i;
   let html=`<div class="quiz" id="${id}"><h4>${q.q}</h4><div class="opts">`;
-  q.o.forEach((o,j)=>{html+=`<button class="op" onclick="answer(this,${j===q.a},'${id}','${q.r.replace(/'/g,'&#39;')}','${cat}')">${o}</button>`});
+  balancedChoices(q,i,cat).forEach(item=>{html+=`<button class="op" onclick="answer(this,${item.ok},'${id}','${q.r.replace(/'/g,'&#39;')}','${cat}')">${item.text}</button>`});
   html+=`</div><div class="fb" id="${id}fb"></div></div>`;
   return html;
 }
@@ -785,7 +802,10 @@ const flashcardsData=[
   clue:'Clue words: rejected, denied, reason, resubmit, payer.'
 }
 ];
-flashcards.innerHTML=flashcardsData.map((c,i)=>`<div class="flip" onclick="this.classList.toggle('f')"><div class="flipin"><div class="front" style="background:${c.bg}"><span class="tag">Study card</span><h4>${c.title}</h4><div class="memory">${c.memory}</div><div class="flashhint">${c.clue}</div></div><div class="back" style="background:${c.bg}"><span class="tag">Key details</span><h4>${c.title}</h4><div class="boxline"><span class="fcbox know"><span class="fclabel">💡 Need to know</span><span class="fccontent">${c.what}</span></span><span class="fcbox show"><span class="fclabel">📋 What it shows</span><span class="fccontent">${c.shows}</span></span><span class="fcbox confuse"><span class="fclabel">⚠️ Common confusion</span><span class="fccontent">${c.confusion}</span></span><span class="fcbox check"><span class="fclabel">✅ Concept check</span><span class="fccontent">${c.q}</span><span class="fcopts"><button class="fcopt" onclick="fcCheck(event,this,${i},0)">${c.opts[0]}</button><button class="fcopt" onclick="fcCheck(event,this,${i},1)">${c.opts[1]}</button></span><span class="fcfeedback" id="fcfb${i}"></span></span></div></div></div></div>`).join('');
+flashcards.innerHTML=flashcardsData.map((c,i)=>{
+  const order=(i%2===0)?[1,0]:[0,1];
+  return `<div class="flip" onclick="this.classList.toggle('f')"><div class="flipin"><div class="front" style="background:${c.bg}"><span class="tag">Study card</span><h4>${c.title}</h4><div class="memory">${c.memory}</div><div class="flashhint">${c.clue}</div></div><div class="back" style="background:${c.bg}"><span class="tag">Key details</span><h4>${c.title}</h4><div class="boxline"><span class="fcbox know"><span class="fclabel">💡 Need to know</span><span class="fccontent">${c.what}</span></span><span class="fcbox show"><span class="fclabel">📋 What it shows</span><span class="fccontent">${c.shows}</span></span><span class="fcbox confuse"><span class="fclabel">⚠️ Common confusion</span><span class="fccontent">${c.confusion}</span></span><span class="fcbox check"><span class="fclabel">✅ Concept check</span><span class="fccontent">${c.q}</span><span class="fcopts">${order.map(optIndex=>`<button class="fcopt" onclick="fcCheck(event,this,${i},${optIndex})">${c.opts[optIndex]}</button>`).join('')}</span><span class="fcfeedback" id="fcfb${i}"></span></span></div></div></div></div>`;
+}).join('');
 function fcCheck(event,btn,cardIndex,optIndex){
   event.stopPropagation();
   const c=flashcardsData[cardIndex];
@@ -810,7 +830,8 @@ function renderChallengeQuestion(){
   const area=document.getElementById('challengeArea');
   if(chalIndex>=challenge.length){endChallenge();return;}
   const q=challenge[chalIndex];
-  area.innerHTML=`<div class="quiz"><h4>Challenge ${chalIndex+1} of ${challenge.length}</h4><p style="margin-bottom:8px;color:var(--tx2)">${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button class="op" onclick="challengeAnswer(${i===q.a},'${q.r.replace(/'/g,'&#39;')}')">${o}</button>`).join('')}</div><div class="fb" id="challengefb"></div></div>`;
+  const choices=balancedChoices(q,chalIndex,'Challenge');
+  area.innerHTML=`<div class="quiz"><h4>Challenge ${chalIndex+1} of ${challenge.length}</h4><p style="margin-bottom:8px;color:var(--tx2)">${q.q}</p><div class="opts">${choices.map(item=>`<button class="op" onclick="challengeAnswer(${item.ok},'${q.r.replace(/'/g,'&#39;')}')">${item.text}</button>`).join('')}</div><div class="fb" id="challengefb"></div></div>`;
 }
 function challengeAnswer(ok,rat){
   const quiz=document.querySelector('#challengeArea .quiz');
@@ -849,9 +870,20 @@ function checkInspection(){
   if(perfect){state.score+=20; state.correct++; state.answered++; state.byCat['Aging Inspection']??={a:0,c:0}; state.byCat['Aging Inspection'].a++; state.byCat['Aging Inspection'].c++; update();}
   else{state.answered++; state.byCat['Aging Inspection']??={a:0,c:0}; state.byCat['Aging Inspection'].a++; update();}
   result.innerHTML=`<p><span class="${perfect?'good':'bad'}">${perfect?'Excellent inspection.':'Review your inspection.'}</span></p>
-  <p><b>Correct things you can find:</b> patient name, third-party payer, claim number, DOS/billed date, charge/paid/balance, days outstanding, and age bucket.</p>
-  <p><b>Things you cannot truly find from this report:</b> upcoming missed appointments, full clinical progress notes, every completed payer payment, and office rent/vendor bills.</p>
-  <p><b>Critical idea:</b> an aging report is about <u>outstanding balances</u>. A payment report is about payments received. An appointment report is about visits. A patient ledger is about one patient account. An EOB explains one payer decision.</p>`;
+  <p><b>Now check the meaning of each item:</b></p>
+  <div class="inspect-explain">
+    <div class="ans yes"><b>Patient name — appears</b>This identifies whose claim or balance is being tracked.</div>
+    <div class="ans yes"><b>Third-party payer — appears</b>This shows the insurance plan or payer connected to the outstanding claim.</div>
+    <div class="ans yes"><b>Claim number — appears</b>This helps the biller track and reference the specific claim.</div>
+    <div class="ans yes"><b>DOS and billed date — appear</b>These help compare when the service happened and when the claim was sent.</div>
+    <div class="ans yes"><b>Charge, paid, and balance — appear</b>These show the financial status of the claim and what remains unpaid.</div>
+    <div class="ans yes"><b>Days outstanding and age bucket — appear</b>These show how old the unpaid balance is and how urgent follow-up may be.</div>
+    <div class="ans no"><b>Upcoming missed appointments — not shown</b>That belongs to scheduling or appointment reports, not aging reports.</div>
+    <div class="ans no"><b>Full clinical progress note — not shown</b>That belongs to the medical record, not the aging report.</div>
+    <div class="ans no"><b>Every completed payer payment — not shown</b>Payment reports, EOBs, or payment posting records explain completed payment activity more directly.</div>
+    <div class="ans no"><b>Office rent and vendor bills — not shown</b>That belongs to accounts payable, not accounts receivable aging.</div>
+  </div>
+  <p style="margin-top:10px"><b>Critical idea:</b> an aging report is about <u>outstanding balances</u>. A payment report is about payments received. An appointment report is about visits. A patient ledger is about one patient account. An EOB explains one payer decision.</p>`;
 }
 
 function buildReport(){
