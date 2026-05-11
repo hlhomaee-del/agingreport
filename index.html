@@ -157,6 +157,34 @@ main{width:min(96vw,1720px);max-width:none;margin:0 auto;padding:28px 26px 58px}
 @media(min-width:1650px){.hero h2{font-size:42px}.diagram{min-height:210px}.flip{min-height:460px}.flipin{min-height:460px}}
 @media(max-width:980px){.flashgrid,.grid.two,.grid.three,.formula-grid,.kpi,.checkgrid,.comparegrid{grid-template-columns:1fr 1fr}.hero.grid2{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.flow .step::after{display:none}}
 @media(max-width:640px){main{width:100%;padding:16px 10px 40px}.flashgrid,.grid.two,.grid.three,.formula-grid,.kpi,.checkgrid,.comparegrid{grid-template-columns:1fr}.hero h2{font-size:24px}.brand h1{font-size:18px}.tools{width:100%}.btn{padding:8px 12px;font-size:11px}}
+
+/* One-click printable answer packet */
+#answerPacket{display:none}
+@media print{
+  body.print-answer-mode{background:#fff!important;color:#111!important}
+  body.print-answer-mode .hdr,
+  body.print-answer-mode .nav,
+  body.print-answer-mode main{display:none!important}
+  body.print-answer-mode #answerPacket{display:block!important;padding:22px;font-family:Arial, sans-serif;font-size:11.5pt;line-height:1.42;color:#111}
+  body.print-answer-mode .ak-cover{page-break-after:always;border:3px solid #123d60;border-radius:18px;padding:28px;margin-bottom:22px}
+  body.print-answer-mode .ak-cover h1{font-size:26pt;margin:0 0 10px;color:#123d60}
+  body.print-answer-mode .ak-cover p{font-size:13pt;margin:6px 0}
+  body.print-answer-mode .ak-section{page-break-before:always;margin-bottom:22px}
+  body.print-answer-mode .ak-section:first-of-type{page-break-before:auto}
+  body.print-answer-mode .ak-section h2{font-size:20pt;color:#123d60;border-bottom:2px solid #123d60;padding-bottom:6px;margin:0 0 14px}
+  body.print-answer-mode .ak-q{break-inside:avoid;border:1px solid #ccc;border-radius:10px;padding:11px 13px;margin:10px 0;background:#fff}
+  body.print-answer-mode .ak-q h3{font-size:13pt;margin:0 0 8px;color:#222}
+  body.print-answer-mode .ak-options{margin:6px 0 8px;padding-left:18px}
+  body.print-answer-mode .ak-options li{margin:3px 0}
+  body.print-answer-mode .ak-options .correct{font-weight:bold;color:#0b6b35}
+  body.print-answer-mode .ak-rationale{border-left:4px solid #0b6b35;background:#effaf2;padding:7px 9px;margin-top:7px}
+  body.print-answer-mode .ak-note{border-left:4px solid #b26b00;background:#fff7e6;padding:8px 10px;margin:9px 0}
+  body.print-answer-mode .ak-card{break-inside:avoid;border:1px solid #bbb;border-radius:10px;padding:10px 12px;margin:10px 0}
+  body.print-answer-mode .ak-card h3{font-size:14pt;color:#123d60;margin:0 0 6px}
+  body.print-answer-mode .ak-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @page{size:auto;margin:.55in}
+}
+
 </style>
 </head>
 <body>
@@ -170,7 +198,8 @@ main{width:min(96vw,1720px);max-width:none;margin:0 auto;padding:28px 26px 58px}
       <div class="pill pri">Score: <span id="score">0</span></div>
       <div class="pill grn">Correct: <span id="correct">0</span></div>
       <div class="pill pur">Answered: <span id="answered">0</span></div>
-      <button class="btn ghost" onclick="printPacket()">Print / Save PDF</button>
+      <button class="btn ghost" onclick="printPacket()">Study PDF</button>
+      <button class="btn pur" onclick="printAnswerPacket()">Answer PDF</button>
       <button class="btn gold" onclick="showTab(9);buildReport()">Generate Report</button>
     </div>
   </div>
@@ -567,12 +596,14 @@ main{width:min(96vw,1720px);max-width:none;margin:0 auto;padding:28px 26px 58px}
 
 </main>
 
+<div id="answerPacket" aria-hidden="true"></div>
+
 <script>
 const panels=['Start','Flashcards','Aging Reports','A/R vs A/P','Forms','Test Reports','Formulas','Activities','Challenge','Report'];
 const tabs=document.getElementById('tabs');
 panels.forEach((p,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' a':'');b.textContent=(i+1)+'. '+p;b.onclick=()=>showTab(i);tabs.appendChild(b)});
 function showTab(i){document.querySelectorAll('.panel').forEach((p,n)=>p.classList.toggle('a',n===i));document.querySelectorAll('.tab').forEach((b,n)=>b.classList.toggle('a',n===i));document.getElementById('prog').style.width=((i+1)/panels.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
-function printPacket(){document.querySelectorAll('.fb').forEach(f=>{if(!f.textContent)f.textContent='Complete the question to view the rationale here.'});window.print()}
+function printPacket(){document.body.classList.remove('print-answer-mode');document.querySelectorAll('.fb').forEach(f=>{if(!f.textContent)f.textContent='Complete the question to view the rationale here.'});window.print()}
 
 const state={score:0,answered:0,correct:0,byCat:{},challengeAnswered:false,challengeCorrect:0};
 const scoreEl=document.getElementById('score');
@@ -804,7 +835,7 @@ const flashcardsData=[
 ];
 flashcards.innerHTML=flashcardsData.map((c,i)=>{
   const order=(i%2===0)?[1,0]:[0,1];
-  return `<div class="flip" onclick="this.classList.toggle('f')"><div class="flipin"><div class="front" style="background:${c.bg}"><span class="tag">Study card</span><h4>${c.title}</h4><div class="memory">${c.memory}</div><div class="flashhint">${c.clue}</div></div><div class="back" style="background:${c.bg}"><span class="tag">Key details</span><h4>${c.title}</h4><div class="boxline"><span class="fcbox know"><span class="fclabel">💡 Need to know</span><span class="fccontent">${c.what}</span></span><span class="fcbox show"><span class="fclabel">📋 What it shows</span><span class="fccontent">${c.shows}</span></span><span class="fcbox confuse"><span class="fclabel">⚠️ Common confusion</span><span class="fccontent">${c.confusion}</span></span><span class="fcbox check"><span class="fclabel">✅ Concept check</span><span class="fccontent">${c.q}</span><span class="fcopts">${order.map(optIndex=>`<button class="fcopt" onclick="fcCheck(event,this,${i},${optIndex})">${c.opts[optIndex]}</button>`).join('')}</span><span class="fcfeedback" id="fcfb${i}"></span></span></div></div></div></div>`;
+  return `<div class="flip" onclick="this.classList.toggle('f')"><div class="flipin"><div class="front" style="background:${c.bg}"><span class="tag">Study card</span><h4>${c.title}</h4><div class="memory">${c.memory}</div><div class="flashhint">${c.clue}</div></div><div class="back" style="background:${c.bg}"><span class="tag">Key details</span><h4>${c.title}</h4><div class="boxline"><span class="fcbox know"><span class="fclabel">💡 Need to know</span><span class="fccontent">${c.what}</span></span><span class="fcbox show"><span class="fclabel">📋 What it shows</span><span class="fccontent">${c.shows}</span></span><span class="fcbox confuse"><span class="fclabel">⚠️ Common confusion</span><span class="fccontent">${c.confusion}</span></span><span class="fcbox check"><span class="fclabel">✅ Concept check</span><span class="fccontent">${c.q}</span><span class="fcopts">${order.map(optIndex=>`<button class="fcopt" data-opt="${optIndex}" onclick="fcCheck(event,this,${i},${optIndex})">${c.opts[optIndex]}</button>`).join('')}</span><span class="fcfeedback" id="fcfb${i}"></span></span></div></div></div></div>`;
 }).join('');
 function fcCheck(event,btn,cardIndex,optIndex){
   event.stopPropagation();
@@ -812,7 +843,10 @@ function fcCheck(event,btn,cardIndex,optIndex){
   const box=btn.closest('.fcbox');
   if(box.dataset.done) return;
   box.dataset.done='1';
-  box.querySelectorAll('.fcopt').forEach((b,i)=>{b.classList.add(i===c.ans?'good':'bad')});
+  box.querySelectorAll('.fcopt').forEach((b)=>{
+    const thisOpt=Number(b.dataset.opt);
+    b.classList.add(thisOpt===c.ans?'good':'bad');
+  });
   const fb=document.getElementById('fcfb'+cardIndex);
   if(optIndex===c.ans){fb.className='fcfeedback good';fb.textContent='Correct. '+c.rat;}
   else{fb.className='fcfeedback bad';fb.textContent='Not yet. '+c.rat;}
@@ -925,6 +959,72 @@ function buildReport(){
   update();
 }
 function copyReport(){buildReport();navigator.clipboard.writeText(document.getElementById('report').textContent).then(()=>{copyokEl.style.display='inline';setTimeout(()=>copyokEl.style.display='none',1500)})}
+
+function escapeHtml(s){return String(s).replace(/[&<>]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));}
+function answerKeySection(title, arr, cat){
+  let html=`<section class="ak-section"><h2>${escapeHtml(title)}</h2>`;
+  arr.forEach((q,i)=>{
+    const choices=balancedChoices(q,i,cat);
+    html+=`<div class="ak-q"><h3>${i+1}. ${escapeHtml(q.q)}</h3><ol class="ak-options" type="A">`;
+    choices.forEach(item=>{html+=`<li class="${item.ok?'correct':''}">${escapeHtml(item.text)}${item.ok?' — correct':''}</li>`});
+    html+=`</ol><div class="ak-rationale"><b>Rationale:</b> ${escapeHtml(q.r)}</div></div>`;
+  });
+  html+='</section>';
+  return html;
+}
+function flashcardAnswerKey(){
+  if(typeof flashcardsData==='undefined') return '';
+  let html='<section class="ak-section"><h2>Color Flashcards: Concept Checks</h2>';
+  flashcardsData.forEach((c,i)=>{
+    const title=c.title || c[0];
+    const what=c.what || c[1];
+    const shows=c.shows || c[2];
+    const confusion=c.confusion || c[3];
+    const q=c.q || c[4] || '';
+    const opts=c.opts || [];
+    const ans=(typeof c.ans==='number')?c.ans:0;
+    const rat=c.rat || '';
+    html+=`<div class="ak-card"><h3>${i+1}. ${escapeHtml(title)}</h3>`;
+    html+=`<p><b>Need to know:</b> ${escapeHtml(what)}</p><p><b>What it shows:</b> ${escapeHtml(shows)}</p><p><b>Common confusion:</b> ${escapeHtml(confusion)}</p>`;
+    if(q){html+=`<div class="ak-q"><h3>Concept check: ${escapeHtml(q)}</h3><ol class="ak-options" type="A">`;
+      opts.forEach((o,j)=>{html+=`<li class="${j===ans?'correct':''}">${escapeHtml(o)}${j===ans?' — correct':''}</li>`});
+      html+=`</ol><div class="ak-rationale"><b>Rationale:</b> ${escapeHtml(rat)}</div></div>`;}
+    html+='</div>';
+  });
+  html+='</section>';
+  return html;
+}
+function checklistAnswerKey(){
+  return `<section class="ak-section"><h2>Aging Report Inspection Checklist: Answer Key</h2>
+  <div class="ak-note"><b>Use this after students inspect the colored aging report.</b> The goal is to recognize what is actually visible in an aging report and reject tempting choices from other reports.</div>
+  <div class="ak-grid">
+    <div class="ak-card"><h3>Appears in an aging report</h3><ul><li>Patient name or account identifier</li><li>Third-party payer name</li><li>Claim number or account reference</li><li>Date of service or billed date</li><li>Outstanding balance</li><li>Days outstanding or aging bucket</li></ul></div>
+    <div class="ak-card"><h3>Does not appear as the purpose</h3><ul><li>Upcoming missed appointments</li><li>Full clinical progress note</li><li>Complete payment/deposit report</li><li>Vendor bills owed by the practice</li><li>Full EOB explanation for one claim</li><li>Provider schedule or room assignment</li></ul></div>
+  </div>
+  <div class="ak-rationale"><b>Rationale:</b> An aging report focuses on outstanding balances organized by age. Payment reports show money already received. Appointment reports show scheduling information. EOBs explain how one payer processed one claim. A/P reports show money the practice owes to others.</div>
+  </section>`;
+}
+function buildAnswerPacket(){
+  const today=new Date().toLocaleDateString();
+  let html=`<div class="ak-cover"><h1>CBCS Aging Reports, A/R, A/P & Billing Tools</h1><p><b>Complete Answer Packet with Rationales</b></p><p>Generated: ${escapeHtml(today)}</p><p>This packet includes the correct answers, answer choices, rationales, flashcard concept checks, and the aging-report inspection checklist key.</p></div>`;
+  html+=flashcardAnswerKey();
+  html+=checklistAnswerKey();
+  html+=answerKeySection('Aging Reports Practice', aging, 'Aging Reports');
+  html+=answerKeySection('A/R and A/P Practice', arap, 'A/R and A/P');
+  html+=answerKeySection('Forms and Records Practice', forms, 'Forms and Records');
+  html+=answerKeySection('Test-Style Report Practice', reportQs, 'Read Reports');
+  html+=answerKeySection('Formulas and Calculations Practice', calc, 'Calculations');
+  html+=answerKeySection('Student Activities Practice', activityQs, 'Activities');
+  html+=answerKeySection('Challenge Mode Answer Key', challenge, 'Challenge');
+  document.getElementById('answerPacket').innerHTML=html;
+}
+function printAnswerPacket(){
+  buildAnswerPacket();
+  document.body.classList.add('print-answer-mode');
+  setTimeout(()=>window.print(),120);
+}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-answer-mode')});
+
 update(); showTab(0);
 </script>
 </body>
